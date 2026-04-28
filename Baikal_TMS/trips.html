@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рейсы | TMS Байкал Аква</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span>TMS Байкал Аква</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html">Заявки</a>
+            <a href="trips.html" class="active">Рейсы</a>
+            <a href="analytics.html">Аналитика</a>
+            </nav>
+        <div class="user-panel">
+            <span id="user-name"></span>
+            <button class="btn-login" onclick="toggleModal()"></button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container-full">
+            <h2 class="page-title">Управление сформированными рейсами</h2>
+            <div class="filter-panel">
+                <select>
+                    <option>Все рейсы</option>
+                    <option>Собственный транспорт</option>
+                    <option>Наемный перевозчик</option>
+                    <option>Статус: В работе</option>
+                    <option>Статус: Выполнен</option>
+                </select>
+                <button class="btn-primary" onclick="alert('Функционал экспорта в 1С/Печать маршрутного листа')">Экспорт / Печать</button>
+            </div>
+
+            <div id="trips-view" class="trips-grid">
+                <div class="placeholder-text">Нет данных о рейсах. Запустите расчет на странице "Заявки".</div>
+            </div>
+
+        </div>
+    </main>
+    
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Вход в систему</h2>
+            <input type="text" id="login-input" placeholder="Логин (admin)" value="admin">
+            <input type="password" id="password-input" placeholder="Пароль (123)" value="123">
+            <button class="btn-primary" onclick="login()">Войти</button>
+            <p id="error-message" style="color: red; margin-top: 10px; display: none;"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadTripsView);
+    </script>
+</body>
+</html>

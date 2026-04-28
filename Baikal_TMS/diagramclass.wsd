@@ -1,0 +1,79 @@
+@startuml
+class Order {
+  id: int
+  address: string
+  latitude: float
+  longitude: float
+  weightKg: float
+  volumeM3: float
+  status: string
+  --
+  validate(): bool
+  getCoordinates(): Point
+}
+
+class Route {
+  id: int
+  distanceKm: float
+  totalCost: float
+  outsourced: bool
+  status: string
+  --
+  calculateCostOwn(): float
+  calculateCostOut(): float
+  chooseCarrier(): void
+}
+
+class RoutePoint {
+  id: int
+  sequenceNumber: int
+}
+
+class Vehicle {
+  id: int
+  plateNumber: string
+  capacityKg: float
+  costPerKm: float
+  active: bool
+  --
+  isAvailable(): bool
+}
+
+class Carrier {
+  id: int
+  name: string
+}
+
+class Tariff {
+  id: int
+  minRate: float
+  ratePerKm: float
+  --
+  calculateCost(distance: float): float
+}
+
+class User {
+  id: int
+  login: string
+  role: string
+  --
+  authorize(): bool
+}
+
+class AnalyticsReport {
+  periodStart: date
+  periodEnd: date
+  --
+  generate(): void
+}
+
+Route "1" *-- "*" RoutePoint
+RoutePoint "*" --> "1" Order
+
+Route "1" --> "0..1" Vehicle
+Route "1" --> "0..1" Tariff
+Tariff "*" --> "1" Carrier
+
+User "1" --> "*" Route
+AnalyticsReport "*" --> "*" Route
+@enduml

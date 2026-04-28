@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMS Логистика | Байкал Аква</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=7fc0cc09-35fc-4fe5-a85d-36d53c75641e&lang=ru_RU" type="text/javascript"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span>TMS Байкал Аква</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="active">Заявки</a>
+            <a href="trips.html">Рейсы</a>
+            <a href="analytics.html">Аналитика</a>
+        </nav>
+        <div class="user-panel">
+            <span id="user-name">Администратор</span>
+            <button class="btn-login" onclick="toggleModal()">Выход</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        
+        <aside class="sidebar">
+            <div class="panel-header">
+                <h3>Новые заявки</h3>
+                <span class="badge" id="orders-count">0</span>
+            </div>
+            <div class="filters">
+                <input type="date" value="2025-11-23">
+                <select>
+                    <option>Иркутск</option>
+                    <option>Москва</option>
+                </select>
+            </div>
+            <div id="orders-list" class="orders-container">
+                </div>
+            <div class="sidebar-footer">
+                <button class="btn-primary" onclick="calculateRoutes()">Рассчитать маршруты</button>
+            </div>
+        </aside>
+
+        <section class="map-section">
+            <div id="map" class="map-container"></div>
+            
+            <div class="results-panel" id="results-panel">
+                <div class="panel-header">
+                    <h3>Сформированные рейсы (Алгоритм TO-BE)</h3>
+                    <div class="actions">
+                        <button class="btn-secondary" onclick="clearRoutes()">Сброс</button>
+                        <button class="btn-success">Утвердить план</button>
+                    </div>
+                </div>
+                <div id="trips-list" class="trips-container">
+                    <div class="placeholder-text">Нажмите "Рассчитать", чтобы запустить алгоритм распределения...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<div id="login-modal" class="modal">
+    <div class="modal-content">
+        <h2>Вход в систему</h2>
+        <input type="text" id="login-input" placeholder="Логин (admin)" value="admin">
+        <input type="password" id="password-input" placeholder="Пароль (123)" value="123">
+        <button class="btn-primary" onclick="login()">Войти</button>
+        <p id="error-message" style="color: red; margin-top: 10px; display: none;"></p>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

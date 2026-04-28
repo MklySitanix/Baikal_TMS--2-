@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитика | TMS Байкал Аква</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span>TMS Байкал Аква</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html">Заявки</a>
+            <a href="trips.html">Рейсы</a>
+            <a href="analytics.html" class="active">Аналитика</a>
+        </nav>
+        <div class="user-panel">
+            <span id="user-name"></span>
+            <button class="btn-login" onclick="toggleModal()"></button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container-full">
+            <h2 class="page-title">Анализ эффективности и сравнение моделей AS-IS vs TO-BE</h2>
+            
+            <div class="filter-panel">
+                <input type="date" value="2025-10-01">
+                <span>—</span>
+                <input type="date" value="2025-10-31">
+                <button class="btn-primary" onclick="alert('Загрузка данных за период')">Загрузить</button>
+            </div>
+
+            <div id="analytics-view">
+                <div class="placeholder-text" id="analytics-placeholder">
+                    Данные для анализа пока недоступны. Запустите расчет маршрутов на странице "Заявки" и вернитесь сюда.
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">Отчет по ключевым показателям</h3>
+            <div id="kpi-report" class="kpi-grid">
+                </div>
+
+        </div>
+    </main>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Вход в систему</h2>
+            <input type="text" id="login-input" placeholder="Логин (admin)" value="admin">
+            <input type="password" id="password-input" placeholder="Пароль (123)" value="123">
+            <button class="btn-primary" onclick="login()">Войти</button>
+            <p id="error-message" style="color: red; margin-top: 10px; display: none;"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadAnalytics);
+    </script>
+</body>
+</html>
